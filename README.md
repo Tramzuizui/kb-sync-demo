@@ -21,4 +21,6 @@ The job stores a SHA-256 hash of each Markdown file in Gemini document metadata.
 
 The GitHub Actions workflow runs at 01:17 UTC (08:17 in Vietnam). Set the repository secret `GEMINI_API_KEY` and variable `GEMINI_STORE_NAME`, then run **Daily knowledge sync** manually once under **Actions**. The run logs show counts for added, updated, skipped, pending and unavailable articles.
 
-Daily run link and assistant screenshot are pending deployment and capture.
+[Verified GitHub Actions run](https://github.com/Tramzuizui/kb-sync-demo/actions/runs/51402084985/job/158823792294) — 31 unchanged articles skipped, with zero pending or unavailable.
+
+Assistant screenshot is pending capture.
