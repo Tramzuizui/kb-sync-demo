@@ -1,0 +1,27 @@
+name: Daily knowledge sync
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-knowledge-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the job image
+        run: docker build --tag knowledge-sync .
+      - name: Re-scrape and sync changed articles
+        env:
+          API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_STORE_NAME: ${{ vars.GEMINI_STORE_NAME }}
+        run: docker run --rm -e API_KEY -e GEMINI_STORE_NAME knowledge-sync

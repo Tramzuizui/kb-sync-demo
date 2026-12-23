@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!requirements.txt
+!main.py
+!scrape_articles.py
+!upload_gemini.py
