@@ -78,11 +78,15 @@ def ask():
             model=os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL,
         )
     except TimeoutException:
-        return jsonify(error="Gemini took too long to respond. Try again in a moment."), 504
+        return jsonify(error="Gemini timed out after retrying. Try again in a moment."), 504
     except errors.APIError as error:
         app.logger.warning("Gemini API returned HTTP %s", error.code)
-        if error.code in (429, 500, 502, 503, 504):
-            return jsonify(error="Gemini is temporarily unavailable or rate-limited. Try again in a moment."), 503
+        if error.code == 429:
+            return jsonify(error="Gemini reached a usage limit. Wait a moment or check the project's API usage."), 429
+        if error.code == 504:
+            return jsonify(error="Gemini timed out after retrying. Try again in a moment."), 504
+        if error.code in (500, 502, 503):
+            return jsonify(error="Gemini is temporarily unavailable. Try again in a moment."), 503
         return jsonify(error=f"Gemini request failed (HTTP {error.code}). Check the key and store in .env."), 502
 
     answer = (response.text or "").strip()
