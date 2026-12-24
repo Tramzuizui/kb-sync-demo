@@ -27,6 +27,6 @@ The GitHub Actions workflow runs at 01:17 UTC (08:17 in Vietnam). Set the reposi
 
 [Verified GitHub Actions run](https://github.com/Tramzuizui/kb-sync-demo/actions/runs/51402084985/job/158823792294) — 31 unchanged articles skipped, with zero pending or unavailable.
 
-Local demo querying the indexed Gemini store:
+The screenshot shows the local UI answering the YouTube question using the 31-document Gemini File Search store populated by the Python uploader. A run of the same question against that store inside Google AI Studio Playground has not been verified.
 
 <img src="docs/optibot-youtube.png" alt="OptiBot answers the YouTube setup question and links to the original OptiSigns guide" width="640">
