@@ -19,7 +19,7 @@ docker build -t knowledge-sync .
 docker run --rm --env-file .env knowledge-sync
 ```
 
-The job stores a SHA-256 hash in each document's metadata, skips matches, and indexes replacements before removing old versions. Gemini uses default chunking with `gemini-embedding-001`. The store reported 31 active documents. The API does not report the total indexed chunk count. See the [retrieval evaluation](docs/retrieval-evaluation.md) for corpus lengths, results and reproduction steps.
+The job stores a SHA-256 hash in each document's metadata, skips matches, and indexes replacements before removing old versions. Gemini uses default chunking with `gemini-embedding-001`. We verified 31 active documents. The total indexed chunk count is unavailable through the File Search API. See the [retrieval evaluation](docs/retrieval-evaluation.md) for the chunking rationale, four test cases, and reproduction steps.
 
 ## Daily run and evidence
 
@@ -27,6 +27,6 @@ The GitHub Actions workflow runs at 01:17 UTC (08:17 in Vietnam). Set the reposi
 
 [Verified GitHub Actions run](https://github.com/Tramzuizui/kb-sync-demo/actions/runs/51402084985/job/158823792294) — 31 unchanged articles skipped, with zero pending or unavailable.
 
-The screenshot shows the local UI answering the YouTube question using the 31-document Gemini File Search store populated by the Python uploader. A run of the same question against that store inside Google AI Studio Playground has not been verified.
+**Assistant sanity check.** The screenshot shows the local UI answering the required YouTube question against the same API-populated store that the daily job updates. A run against that store inside Google AI Studio Playground remains unverified. See the [verification notes](docs/retrieval-evaluation.md#google-ai-studio-and-api-verification) for the reason and how to reproduce the API check.
 
 <img src="docs/optibot-youtube.png" alt="OptiBot answers the YouTube setup question and links to the original OptiSigns guide" width="640">
