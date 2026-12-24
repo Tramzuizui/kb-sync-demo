@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>OptiBot | Support Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><span class="mark" aria-hidden="true"></span> OptiBot</div>
+        <a href="https://support.optisigns.com/hc/en-us" target="_blank" rel="noopener noreferrer">Help Center <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+        <h1>How can I help?</h1>
+        <p class="intro">Ask about digital signage. OptiBot searches the OptiSigns Help Center for answers.</p>
+
+        <form id="ask-form">
+            <label for="question">Your question</label>
+            <div class="compose">
+                <textarea id="question" rows="2" maxlength="{{ max_length }}" required placeholder="What would you like to know?"></textarea>
+                <button id="ask-button" type="submit">Ask <span aria-hidden="true">↑</span></button>
+            </div>
+            <button class="example" id="example" type="button"><span aria-hidden="true">↳</span> {{ sample }}</button>
+        </form>
+
+        <p id="status" role="status" class="status" hidden></p>
+        <article id="result" class="result" aria-labelledby="answer-title" hidden>
+            <p class="asked" id="asked"></p>
+            <h2 id="answer-title" tabindex="-1">Answer</h2>
+            <div id="answer" class="answer"></div>
+            <section class="sources" id="sources" aria-labelledby="sources-title" hidden>
+                <h3 id="sources-title">Sources</h3>
+                <ul id="source-links"></ul>
+            </section>
+        </article>
+    </main>
+</body>
+</html>

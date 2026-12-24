@@ -15,6 +15,15 @@ DEFAULT_MODEL = "gemini-3.1-flash-lite"
 API_VERSION = "v1beta"
 
 
+def ask_question(question, *, api_key, store_name, model):
+    search_tool = types.Tool(file_search=types.FileSearch(file_search_store_names=[store_name]))
+    config = types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT, tools=[search_tool])
+    http_options = types.HttpOptions(api_version=API_VERSION, timeout=45_000)
+
+    with genai.Client(api_key=api_key, http_options=http_options) as client:
+        return client.models.generate_content(model=model, contents=question, config=config)
+
+
 def main():
     store_name = input("Store name (fileSearchStores/...): ").strip()
     if not store_name.startswith("fileSearchStores/") or not store_name.removeprefix(
@@ -26,14 +35,9 @@ def main():
     if not api_key:
         raise SystemExit("A Gemini API key is required.")
 
-    search_tool = types.Tool(file_search=types.FileSearch(file_search_store_names=[store_name]))
-    config = types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT, tools=[search_tool])
-
     model = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
-    http_options = types.HttpOptions(api_version=API_VERSION)
     try:
-        with genai.Client(api_key=api_key, http_options=http_options) as client:
-            response = client.models.generate_content(model=model, contents=QUESTION, config=config)
+        response = ask_question(QUESTION, api_key=api_key, store_name=store_name, model=model)
     except errors.APIError as error:
         raise SystemExit(f"Gemini {model} ({API_VERSION}) returned {error.code}: {error.message}") from None
 
