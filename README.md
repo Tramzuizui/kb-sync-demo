@@ -19,7 +19,7 @@ docker build -t knowledge-sync .
 docker run --rm --env-file .env knowledge-sync
 ```
 
-The job stores a SHA-256 hash in each document's metadata. It skips matching files and indexes a changed file before removing its predecessor. Uploads without a hash are indexed once by the job. Gemini uses default chunking with `gemini-embedding-001`. The store reported 31 active documents. The API does not report the total indexed chunk count. The terminal demo reports chunks returned for a query when Gemini provides them.
+The job stores a SHA-256 hash in each document's metadata, skips matches, and indexes replacements before removing old versions. Gemini uses default chunking with `gemini-embedding-001`. The store reported 31 active documents. The API does not report the total indexed chunk count. See the [retrieval evaluation](docs/retrieval-evaluation.md) for corpus lengths, results and reproduction steps.
 
 ## Daily run and evidence
 
@@ -27,4 +27,6 @@ The GitHub Actions workflow runs at 01:17 UTC (08:17 in Vietnam). Set the reposi
 
 [Verified GitHub Actions run](https://github.com/Tramzuizui/kb-sync-demo/actions/runs/51402084985/job/158823792294) — 31 unchanged articles skipped, with zero pending or unavailable.
 
-Assistant screenshot is pending capture.
+Local demo querying the indexed Gemini store:
+
+<img src="docs/optibot-youtube.png" alt="OptiBot answers the YouTube setup question and links to the original OptiSigns guide" width="640">
