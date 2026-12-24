@@ -8,6 +8,10 @@ Python scrapes the OptiSigns Help Center, writes Markdown, and syncs it to a Gem
 2. Run `python scrape_articles.py` to write Markdown, then `python upload_gemini.py` to create and populate a store if needed.
 3. Run `python ask_gemini.py` with the store name and API key to check the YouTube answer and its source link.
 
+Run the scraper and sync tests with `python -m unittest discover -s tests -v`. They use fixtures and mock Gemini calls, so no API key is needed.
+
+For the local web demo, fill in `.env` as described below, run `python -m pip install -r requirements-web.txt` and `python web_app.py`, then open [OptiBot](http://127.0.0.1:5000). The sample question uses the same Gemini File Search store as the terminal demo.
+
 For the scheduled job, copy `.env.sample` to `.env` and fill in `API_KEY` and `GEMINI_STORE_NAME`. Then run:
 
 ```sh
@@ -15,7 +19,7 @@ docker build -t knowledge-sync .
 docker run --rm --env-file .env knowledge-sync
 ```
 
-The job stores a SHA-256 hash of each Markdown file in Gemini document metadata. It skips matching files and indexes a changed file before removing the previous version. Files from the interactive uploader that lack a hash are indexed once by the daily job. If an existing article becomes unavailable, the job reports it and keeps its previous version. Gemini manages chunking and embedding with its defaults. The job logs file counts because the document API does not report the total indexed chunk count.
+The job stores a SHA-256 hash in each document's metadata. It skips matching files and indexes a changed file before removing its predecessor. Uploads without a hash are indexed once by the job. Gemini uses default chunking with `gemini-embedding-001`. The store reported 31 active documents. The API does not report the total indexed chunk count. The terminal demo reports chunks returned for a query when Gemini provides them.
 
 ## Daily run and evidence
 

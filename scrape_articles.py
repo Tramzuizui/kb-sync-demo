@@ -31,7 +31,7 @@ class ArticleMarkdownConverter(MarkdownConverter):
 
 def convert_body(html):
     soup = BeautifulSoup(html, "html.parser")
-    for element in soup.select("script, style"):
+    for element in soup.select("script, style, nav, [role='navigation'], .advertisement, [data-ad]"):
         element.decompose()
 
     # Keep the original destination of links that jump within an article.
