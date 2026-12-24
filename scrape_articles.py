@@ -1,5 +1,5 @@
 import json
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from urllib.parse import unquote
 from urllib.request import urlopen
@@ -35,7 +35,7 @@ def convert_body(html):
         element.decompose()
 
     # Keep the original destination of links that jump within an article.
-    fragment_targets = {unquote(link["href"][1:]) for link in soup.select('a[href^="#"]')}
+    fragment_targets = {unescape(unquote(link["href"][1:])) for link in soup.select('a[href^="#"]')}
     converter = ArticleMarkdownConverter(heading_style="ATX", fragment_targets=fragment_targets)
     return converter.convert_soup(soup).strip()
 

@@ -24,6 +24,14 @@ class ScraperTests(unittest.TestCase):
         self.assertNotIn("Menu", markdown)
         self.assertNotIn("Advertisement", markdown)
 
+    def test_double_encoded_fragment_keeps_its_destination(self):
+        source = '<a href="#Provisioning&amp;amp;WiFi">WiFi</a><h2 id="Provisioning&amp;WiFi">WiFi setup</h2>'
+
+        markdown = scraper.convert_body(source)
+
+        self.assertIn("[WiFi](#Provisioning&amp;WiFi)", markdown)
+        self.assertIn('<a id="Provisioning&amp;WiFi"></a>', markdown)
+
     def test_collects_across_pages_and_includes_the_demo_article(self):
         def article(article_id, body="<p>Example</p>"):
             return {"id": article_id, "title": "Guide", "html_url": f"https://example.com/{article_id}", "body": body}

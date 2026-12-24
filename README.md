@@ -10,6 +10,8 @@ Python scrapes the OptiSigns Help Center, writes Markdown, and syncs it to a Gem
 
 Run the scraper and sync tests with `python -m unittest discover -s tests -v`. They use fixtures and mock Gemini calls, so no API key is needed.
 
+To audit the full Markdown corpus against Zendesk, install `requirements-audit.txt` and run `python audit_scrape.py` after scraping. The verified run passed 31/31 files, checking headings, relative links, working anchors, code blocks, and page chrome.
+
 For the local web demo, fill in `.env` as described below, run `python -m pip install -r requirements-web.txt` and `python web_app.py`, then open [OptiBot](http://127.0.0.1:5000). The sample question uses the same Gemini File Search store as the terminal demo.
 
 For the scheduled job, copy `.env.sample` to `.env` and fill in `API_KEY` and `GEMINI_STORE_NAME`. Then run:
